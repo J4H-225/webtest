@@ -1,0 +1,32 @@
+﻿@model webtest.Models.TodoItem
+
+@{
+    ViewData["Title"] = "Thêm mới công việc";
+}
+
+<h2 style="font-weight:700">Thêm mới công việc</h2>
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label>Mã công việc</label>
+        @* Cho phép người dùng nhập MaCongViec. Nếu để trống hoặc nhập 0 thì mục sẽ được thêm vào cuối. *@
+        <input asp-for="MaCongViec" class="form-control" />
+        <small class="form-text text-muted">Nhập 1..N để chèn tại vị trí đó. Để trống hoặc 0 để thêm vào cuối.</small>
+    </div>
+    <div class="form-group">
+        <label>Tên công việc</label>
+        <input asp-for="TenCongViec" class="form-control" />
+        <span asp-validation-for="TenCongViec" class="text-danger"></span>
+    </div>
+    <div class="form-group form-check">
+        <input asp-for="TrangThai" class="form-check-input" />
+        <label class="form-check-label">Trạng thái hoàn thành</label>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Tạo mới</button>
+    <a asp-action="ToDo" class="btn btn-secondary" role="button">Quay trở lại</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

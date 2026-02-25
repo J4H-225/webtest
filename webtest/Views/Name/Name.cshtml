@@ -1,0 +1,15 @@
+﻿@using webtest.Models
+@{
+    var actor = new List<NameViewModel>
+    {
+        new NameViewModel { Name = "Phương Anh Đào", Height = 160, Role = "Mai" },
+        new NameViewModel { Name = "Tuấn Trần", Height = 170, Role = "Dương (Sầu)" },
+        new NameViewModel { Name = "Trấn Thành", Height = 150, Role = "ông Hoàng" }
+    };
+}
+<ul>
+@foreach (var a in actor)
+{
+    <li>@a.Name - @a.Height cm - @a.Role</li>
+}
+</ul>

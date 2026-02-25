@@ -1,0 +1,14 @@
+﻿@model webtest.Models.TodoItem
+
+@{
+    ViewData["Title"] = "Xoá công việc";
+}
+
+<h2>Xoá công việc</h2>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="MaCongViec" />
+    <p>Bạn có chắc muốn xoá công việc "<strong>@Model.TenCongViec</strong>" không?</p>
+    <button type="submit" class="btn btn-danger">Xoá</button>
+    <a asp-action="ToDo" class="btn btn-link">Quay trở lại</a>
+</form>

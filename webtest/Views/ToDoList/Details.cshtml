@@ -1,0 +1,23 @@
+﻿@model webtest.Models.TodoItem
+
+@{
+    ViewData["Title"] = "Chi tiết công việc";
+}
+
+<h2>Chi tiết</h2>
+
+<dl class="row">
+    <dt class="col-sm-2">Mã công việc</dt>
+    <dd class="col-sm-10">@Model.MaCongViec</dd>
+
+    <dt class="col-sm-2">Tên công việc</dt>
+    <dd class="col-sm-10">@Model.TenCongViec</dd>
+
+    <dt class="col-sm-2">Trạng thái</dt>
+    <dd class="col-sm-10">@(Model.TrangThai ? "Hoàn thành" : "Chưa hoàn thành")</dd>
+</dl>
+
+<p>
+    <a asp-action="Edit" asp-route-id="@Model.MaCongViec">Sửa</a> |
+    <a asp-action="ToDo">Quay trở lại</a>
+</p>

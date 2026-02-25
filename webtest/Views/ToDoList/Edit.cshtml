@@ -1,0 +1,34 @@
+﻿@model webtest.Models.TodoItem
+
+@{
+    ViewData["Title"] = "Sửa công việc";
+}
+
+<h2 style="font-weight:700">Sửa công việc</h2>
+
+<form asp-action="Edit" method="post">
+    @* giữ lại giá trị MaCongViec ban đầu để service biết tìm mục cũ *@
+    <input type="hidden" name="originalId" value="@Model.MaCongViec" />
+
+    <div class="form-group">
+        <label>Mã công việc</label>
+        @* cho phép sửa MaCongViec *@
+        <input asp-for="MaCongViec" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>Tên công việc</label>
+        <input asp-for="TenCongViec" class="form-control" />
+        <span asp-validation-for="TenCongViec" class="text-danger"></span>
+    </div>
+    <div class="form-group form-check">
+        <input asp-for="TrangThai" class="form-check-input" />
+        <label class="form-check-label">Trạng thái hoàn thành</label>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Sửa</button>
+    <a asp-action="ToDo" class="btn btn-secondary" role="button">Quay trở lại</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

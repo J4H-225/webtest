@@ -1,0 +1,36 @@
+﻿@model IEnumerable<webtest.Models.TodoItem>
+
+@{
+    ViewData["Title"] = "Danh sách công việc";
+}
+
+<h2 style="font-weight:700">DANH SÁCH CÔNG VIỆC</h2>
+<p><a asp-action="Create">Tạo mới công việc</a></p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Mã công việc</th>
+            <th>Tên công việc</th>
+            <th>Trạng thái hoàn thành</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.MaCongViec</td>
+                <td>@item.TenCongViec</td>
+                <td>
+                    <input type="checkbox" disabled="disabled" @(item.TrangThai ? "checked" : "") />
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.MaCongViec">Sửa</a> |
+                    <a asp-action="Details" asp-route-id="@item.MaCongViec">Chi tiết</a> |
+                    <a asp-action="Delete" asp-route-id="@item.MaCongViec">Xoá</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
